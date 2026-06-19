@@ -351,7 +351,6 @@ django python competitive-programming coaching-platform problem-solving bootstra
 Developed by:
 
 - Mohamed Azzouz
-- Meriem Zayane
 
 Academic year: 2025–2026
 
