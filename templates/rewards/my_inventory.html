@@ -1,0 +1,42 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}My Inventory — CODARA{% endblock %}
+{% block page_title %}My Inventory{% endblock %}
+{% block breadcrumb %}Your purchased rewards and digital items. 🎒{% endblock %}
+
+{% block dashboard_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 style="font-weight:800;margin:0;color:var(--navy-dark);"><i class="fa-solid fa-box-open" style="color:var(--blue);"></i> Your Items</h4>
+  <a href="{% url 'rewards_store' %}" class="btn-outline-codara"><i class="fa-solid fa-store"></i> Back to Store</a>
+</div>
+
+<div class="row g-4 mb-5">
+  {% for inv in inventory %}
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div style="background:white;border-radius:16px;padding:20px;box-shadow:var(--shadow);border:1px solid var(--gray-light);height:100%;display:flex;flex-direction:column;">
+        <div style="height:140px;background:linear-gradient(135deg,#f8fafc,#f1f5f9);border-radius:12px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          {% if inv.item.image %}
+            <img src="{{ inv.item.image.url }}" alt="{{ inv.item.name }}" style="width:100%;height:100%;object-fit:contain;padding:10px;">
+          {% else %}
+            <div style="font-size:64px;">{{ inv.item.icon }}</div>
+          {% endif %}
+        </div>
+        
+        <div style="font-size:11px;color:var(--gold);font-weight:800;text-transform:uppercase;margin-bottom:4px;">{{ inv.item.get_category_display }}</div>
+        <h6 style="font-weight:800;color:var(--navy-dark);margin-bottom:6px;">{{ inv.item.name }}</h6>
+        <p style="color:var(--gray);font-size:13px;flex:1;margin-bottom:16px;">{{ inv.item.description }}</p>
+        
+        <div style="padding-top:16px;border-top:1px dashed var(--gray-light);font-size:12px;color:var(--gray);">
+          Acquired on: <span style="font-weight:700;color:var(--navy-dark);">{{ inv.acquired_at|date:"M d, Y" }}</span>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12 text-center py-5" style="background:white;border-radius:16px;border:1px dashed var(--gray-light);">
+      <i class="fa-solid fa-ghost" style="font-size:48px;color:var(--gray-light);margin-bottom:16px;display:block;"></i>
+      <h5 style="font-weight:700;color:var(--navy-dark);margin-bottom:8px;">Your inventory is empty</h5>
+      <p style="color:var(--gray);margin-bottom:20px;">Head over to the store and spend your points!</p>
+      <a href="{% url 'rewards_store' %}" class="btn-gold" style="padding:10px 24px;">Go to Store</a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

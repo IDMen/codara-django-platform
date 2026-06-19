@@ -1,0 +1,51 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}My Contests — CODARA{% endblock %}
+{% block page_title %}My Contests{% endblock %}
+{% block breadcrumb %}Manage your hosted competitions{% endblock %}
+
+{% block dashboard_content %}
+<div style="background:white;border-radius:16px;padding:32px;box-shadow:var(--shadow);">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 style="font-weight:800;margin:0;">Contests</h4>
+    <a href="{% url 'create_contest' %}" class="btn-codara"><i class="fa-solid fa-plus"></i> Create New</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-codara">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Start Time</th>
+          <th>End Time</th>
+          <th>Participants</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for contest in contests %}
+          <tr>
+            <td>
+              <strong style="color:var(--navy-dark);">{{ contest.title }}</strong><br>
+              {% if not contest.is_public %}<span style="font-size:11px;color:var(--gray);"><i class="fa-solid fa-lock"></i> Private</span>{% endif %}
+            </td>
+            <td><span class="contest-status-{{ contest.get_status|lower }} px-2 py-1" style="border-radius:4px;font-size:11px;">{{ contest.get_status }}</span></td>
+            <td style="font-size:13px;">{{ contest.start_time|date:"M d, H:i" }}</td>
+            <td style="font-size:13px;">{{ contest.end_time|date:"M d, H:i" }}</td>
+            <td>{{ contest.participations.count }}</td>
+            <td class="text-end">
+              <a href="{% url 'contest_detail' contest.id %}" class="btn btn-sm btn-outline-info" style="border-radius:8px;"><i class="fa-solid fa-eye"></i></a>
+              <a href="{% url 'update_contest' contest.id %}" class="btn btn-sm btn-outline-primary" style="border-radius:8px;"><i class="fa-solid fa-pen"></i></a>
+              <a href="{% url 'delete_contest' contest.id %}" class="btn btn-sm btn-outline-danger" style="border-radius:8px;"><i class="fa-solid fa-trash"></i></a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6" class="text-center py-5 text-muted">You haven't hosted any contests yet.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

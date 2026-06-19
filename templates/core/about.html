@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About CODARA — Solve. Improve. Achieve.{% endblock %}
+{% block meta_desc %}Learn about CODARA's mission to help students master competitive programming and land their dream careers.{% endblock %}
+
+{% block content %}
+<!-- PAGE HERO -->
+<section style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));padding:80px 0;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-20%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(212,175,55,0.08) 0%,transparent 70%);border-radius:50%;"></div>
+  <div class="container position-relative" style="z-index:2;">
+    <div class="text-center">
+      <div class="hero-badge"><i class="fa-solid fa-info-circle"></i> About Us</div>
+      <h1 class="hero-title">We Are <span class="highlight">CODARA</span></h1>
+      <p class="hero-subtitle" style="max-width:620px;margin:0 auto;">Building the next generation of competitive programmers and world-class developers — one problem at a time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="section-padding" style="background:white;">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 fade-up">
+        <div class="section-title" style="text-align:left;">
+          <h4>Our Mission</h4>
+          <h2>Democratizing World-Class Competitive Programming Education</h2>
+        </div>
+        <p style="color:var(--gray);font-size:15px;line-height:1.8;margin-bottom:20px;">CODARA was born from a simple belief: every talented programmer deserves access to expert coaching, structured problem sets, and a thriving community — regardless of their university or background.</p>
+        <p style="color:var(--gray);font-size:15px;line-height:1.8;margin-bottom:28px;">We connect students with ICPC medalists and top-rated coaches who provide personalised mentorship, curated problem sets, and real competitive experience through live contests.</p>
+        <div class="row g-3">
+          <div class="col-6">
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--navy-dark);">
+              <div style="width:36px;height:36px;background:rgba(212,175,55,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gold);"><i class="fa-solid fa-check"></i></div>
+              Expert Coaches
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--navy-dark);">
+              <div style="width:36px;height:36px;background:rgba(212,175,55,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gold);"><i class="fa-solid fa-check"></i></div>
+              Structured Path
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--navy-dark);">
+              <div style="width:36px;height:36px;background:rgba(212,175,55,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gold);"><i class="fa-solid fa-check"></i></div>
+              Live Contests
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--navy-dark);">
+              <div style="width:36px;height:36px;background:rgba(212,175,55,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gold);"><i class="fa-solid fa-check"></i></div>
+              Reward System
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-up">
+        <div style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));border-radius:24px;padding:40px;border:1px solid rgba(212,175,55,0.2);">
+          <div class="row g-4 text-center">
+            <div class="col-6">
+              <div style="color:var(--gold);font-size:48px;font-weight:900;">500+</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:14px;">Active Students</div>
+            </div>
+            <div class="col-6">
+              <div style="color:#60a5fa;font-size:48px;font-weight:900;">50+</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:14px;">Expert Coaches</div>
+            </div>
+            <div class="col-6">
+              <div style="color:var(--green);font-size:48px;font-weight:900;">1K+</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:14px;">Problem Sets</div>
+            </div>
+            <div class="col-6">
+              <div style="color:#a78bfa;font-size:48px;font-weight:900;">200+</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:14px;">Contests Hosted</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section-padding" style="background:var(--light);">
+  <div class="container">
+    <div class="section-title">
+      <h4>Our Values</h4>
+      <h2>What Drives Us Every Day</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 fade-up">
+        <div class="feature-card">
+          <div class="feature-icon gold"><i class="fa-solid fa-trophy"></i></div>
+          <h4>Excellence</h4>
+          <p>We believe in pushing boundaries. Our coaches are ICPC medalists and top-rated competitive programmers who hold themselves and their students to the highest standards.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 fade-up">
+        <div class="feature-card">
+          <div class="feature-icon blue"><i class="fa-solid fa-users"></i></div>
+          <h4>Community</h4>
+          <p>Competitive programming is a team sport. We foster a supportive community where students learn from each other, collaborate on problems, and celebrate wins together.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 fade-up">
+        <div class="feature-card">
+          <div class="feature-icon green"><i class="fa-solid fa-rocket"></i></div>
+          <h4>Growth</h4>
+          <p>Every student starts somewhere. We meet you where you are and provide a clear, structured path — from complete beginner to ICPC-ready competitor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));padding:80px 0;">
+  <div class="container text-center">
+    <h2 style="color:white;font-size:40px;font-weight:900;margin-bottom:16px;">Join the <span style="color:var(--gold);">CODARA</span> Community</h2>
+    <p style="color:rgba(255,255,255,0.65);font-size:17px;margin-bottom:36px;max-width:580px;margin-left:auto;margin-right:auto;">Start your journey today. Take the placement test, get matched with an expert coach, and begin competing.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="{% url 'register_select' %}" class="btn-gold" style="padding:16px 40px;font-size:16px;">
+        <i class="fa-solid fa-rocket"></i> Get Started Free
+      </a>
+      <a href="{% url 'coaches_list' %}" class="btn-outline-codara" style="padding:16px 40px;font-size:16px;">
+        Meet Our Coaches
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

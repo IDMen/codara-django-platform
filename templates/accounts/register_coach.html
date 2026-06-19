@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Register as Coach — CODARA{% endblock %}
+{% block content %}
+<div style="min-height:90vh;background:linear-gradient(135deg,var(--navy-dark),var(--navy));padding:60px 0;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div style="text-align:center;margin-bottom:32px;">
+          <a href="{% url 'register_select' %}" style="color:rgba(255,255,255,0.5);font-size:13px;"><i class="fa-solid fa-arrow-left"></i> Back</a>
+          <div style="font-size:28px;font-weight:900;color:white;margin-top:12px;"><span style="color:#2563EB;">C</span>ODARA</div>
+          <p style="color:rgba(255,255,255,0.5);">Join as an Expert Coach 🏆</p>
+        </div>
+        <div class="form-card" style="max-width:100%;">
+          <h3 style="font-size:22px;font-weight:800;margin-bottom:20px;">Coach Registration</h3>
+          <form method="post">
+            {% csrf_token %}
+            {% if form.errors %}
+              <div class="alert-codara error"><i class="fa-solid fa-circle-xmark"></i>
+                {% for field in form %}{% for err in field.errors %}{{ err }} {% endfor %}{% endfor %}
+              </div>
+            {% endif %}
+            <div class="row g-3">
+              <div class="col-6"><div class="form-group-codara"><label class="form-label-codara">First Name</label><input type="text" name="first_name" class="form-control-codara" placeholder="Yacine" required></div></div>
+              <div class="col-6"><div class="form-group-codara"><label class="form-label-codara">Last Name</label><input type="text" name="last_name" class="form-control-codara" placeholder="Hadj" required></div></div>
+              <div class="col-12"><div class="form-group-codara"><label class="form-label-codara">Email Address</label><input type="email" name="email" class="form-control-codara" placeholder="coach@example.com" required></div></div>
+              <div class="col-6"><div class="form-group-codara"><label class="form-label-codara">Years of Experience</label><input type="number" name="years_of_experience" class="form-control-codara" placeholder="3" min="0" required></div></div>
+              <div class="col-6"><div class="form-group-codara"><label class="form-label-codara">Price / Month ($)</label><input type="number" name="price_per_month" class="form-control-codara" placeholder="50" min="0" step="0.01" required></div></div>
+              <div class="col-12"><div class="form-group-codara"><label class="form-label-codara">Top Rank / Achievement</label><input type="text" name="top_rank" class="form-control-codara" placeholder="e.g. Codeforces Master, ICPC Medalist"></div></div>
+              <div class="col-12"><div class="form-group-codara"><label class="form-label-codara">Codeforces Profile URL</label><input type="url" name="codeforces_link" class="form-control-codara" placeholder="https://codeforces.com/profile/..."></div></div>
+              <div class="col-12"><div class="form-group-codara"><label class="form-label-codara">LinkedIn Profile URL</label><input type="url" name="linkedin_link" class="form-control-codara" placeholder="https://linkedin.com/in/..."></div></div>
+              <div class="col-12"><div class="form-group-codara"><label class="form-label-codara">About You</label><textarea name="description" class="form-control-codara" rows="3" placeholder="Describe your experience, specialties..."></textarea></div></div>
+              <div class="col-6"><div class="form-group-codara"><label class="form-label-codara">Password</label><input type="password" name="password1" class="form-control-codara" placeholder="••••••••" required></div></div>
+              <div class="col-6"><div class="form-group-codara"><label class="form-label-codara">Confirm Password</label><input type="password" name="password2" class="form-control-codara" placeholder="••••••••" required></div></div>
+            </div>
+            <button type="submit" class="btn-gold w-100 mt-3" style="padding:14px;font-size:16px;border-radius:50px;font-weight:700;color:var(--navy-dark);">
+              Create Coach Account <i class="fa-solid fa-rocket"></i>
+            </button>
+          </form>
+          <p style="text-align:center;margin-top:20px;font-size:13px;color:var(--gray);">Already registered? <a href="{% url 'login' %}" style="color:var(--blue);font-weight:700;">Login</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

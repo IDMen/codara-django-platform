@@ -1,0 +1,22 @@
+{% extends "accounts/base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+  <h1>Register as Coach</h1>
+  <p class="subtitle">Create your coach profile and start mentoring students.</p>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Create Coach Account</button>
+  </form>
+
+  <p>
+    Already have an account?
+    <a href="{% url 'login' %}">Login</a>
+  </p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "accounts/base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+  <h1>Delete Problemset</h1>
+
+  <p>Are you sure you want to delete "{{ problemset.title }}"?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn-danger">Yes, delete</button>
+  </form>
+
+  <p>
+    <a href="{% url 'coach_problemsets' %}">Cancel</a>
+  </p>
+</div>
+
+{% endblock %}

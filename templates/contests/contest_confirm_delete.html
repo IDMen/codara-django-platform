@@ -1,0 +1,22 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}Delete Contest — CODARA{% endblock %}
+{% block page_title %}Delete Contest{% endblock %}
+{% block breadcrumb %}<a href="{% url 'coach_contests' %}" style="color:var(--gray);text-decoration:none;">My Contests</a> / Delete{% endblock %}
+
+{% block dashboard_content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6">
+    <div style="background:white;border-radius:16px;padding:32px;box-shadow:var(--shadow);text-align:center;border-top:4px solid var(--danger);">
+      <div style="font-size:48px;color:var(--danger);margin-bottom:16px;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h4 style="font-weight:800;margin-bottom:12px;">Delete Contest?</h4>
+      <p style="color:var(--gray);margin-bottom:24px;">Are you sure you want to delete the contest <strong>"{{ contest.title }}"</strong>? All participation data and leaderboards will be lost forever.</p>
+      
+      <form method="post" class="d-flex justify-content-center gap-3">
+        {% csrf_token %}
+        <a href="{% url 'coach_contests' %}" class="btn btn-outline-secondary" style="padding:10px 24px;border-radius:50px;font-weight:600;">Cancel</a>
+        <button type="submit" class="btn btn-danger" style="padding:10px 24px;border-radius:50px;font-weight:600;background:var(--danger);border:none;">Yes, Delete It</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

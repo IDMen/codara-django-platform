@@ -1,0 +1,61 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}{{ title }} — CODARA{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block breadcrumb %}<a href="{% url 'coach_problemsets' %}" style="color:var(--gray);text-decoration:none;">My Problem Sets</a> / {{ title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div style="background:white;border-radius:16px;padding:32px;box-shadow:var(--shadow);">
+      <h4 style="font-weight:800;margin-bottom:24px;">{{ title }}</h4>
+      <form method="post">
+        {% csrf_token %}
+        {% if form.errors %}
+          <div class="alert-codara error">Please correct the errors below.</div>
+        {% endif %}
+        
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label-codara">Title</label>
+            {{ form.title }}
+            {{ form.title.errors }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label-codara">Difficulty</label>
+            {{ form.difficulty }}
+            {{ form.difficulty.errors }}
+          </div>
+          <div class="col-12">
+            <label class="form-label-codara">Tags (comma separated)</label>
+            {{ form.tags }}
+            <small style="color:var(--gray);font-size:11px;">Example: Dynamic Programming, Graph Theory</small>
+            {{ form.tags.errors }}
+          </div>
+          <div class="col-12">
+            <label class="form-label-codara">Description</label>
+            {{ form.description }}
+            {{ form.description.errors }}
+          </div>
+          <div class="col-12">
+            <label class="form-label-codara">Problem Links (One per line)</label>
+            {{ form.problems_links }}
+            <small style="color:var(--gray);font-size:11px;">Paste direct URLs to Codeforces, LeetCode, etc.</small>
+            {{ form.problems_links.errors }}
+          </div>
+          <div class="col-12">
+            <div class="form-check mt-2">
+              {{ form.is_published }}
+              <label class="form-check-label" style="font-weight:600;font-size:14px;">Publish immediately (visible to students)</label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-4 text-end">
+          <a href="{% url 'coach_problemsets' %}" class="btn btn-link" style="color:var(--gray);text-decoration:none;font-size:14px;font-weight:600;margin-right:16px;">Cancel</a>
+          <button type="submit" class="btn-codara" style="padding:12px 32px;"><i class="fa-solid fa-save"></i> Save Problem Set</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

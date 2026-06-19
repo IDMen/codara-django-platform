@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}{{ coach.user.get_full_name }} — CODARA{% endblock %}
+
+{% block content %}
+<div style="background:var(--navy-dark);padding:60px 0 120px;color:white;">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <a href="{% url 'coaches_list' %}" style="color:rgba(255,255,255,0.5);font-size:13px;text-decoration:none;margin-bottom:16px;display:inline-block;"><i class="fa-solid fa-arrow-left"></i> Back to Coaches</a>
+        <h1 style="font-weight:900;font-size:42px;margin-bottom:8px;">{{ coach.user.get_full_name }}</h1>
+        <div style="font-size:20px;color:var(--gold);margin-bottom:16px;">{{ coach.expertise|default:"Competitive Programming Expert" }}</div>
+        <div class="d-flex gap-4 flex-wrap" style="color:rgba(255,255,255,0.7);font-size:14px;">
+          <div><i class="fa-solid fa-star text-warning"></i> {{ coach.rating }} Rating</div>
+          <div><i class="fa-solid fa-briefcase"></i> {{ coach.years_of_experience }} Years Experience</div>
+          <div><i class="fa-solid fa-users"></i> {{ coach.get_students_count }} Active Students</div>
+          {% if coach.university %}<div><i class="fa-solid fa-building-columns"></i> {{ coach.university }}</div>{% endif %}
+        </div>
+      </div>
+      <div class="col-md-4 text-center mt-4 mt-md-0">
+        {% if coach.profile_photo %}
+          <img src="{{ coach.profile_photo.url }}" alt="{{ coach.user.get_full_name }}" style="width:160px;height:160px;border-radius:50%;border:6px solid var(--gold);object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+        {% else %}
+          <div style="width:160px;height:160px;background:linear-gradient(135deg,#2563EB,#10B981);border-radius:50%;border:6px solid var(--gold);display:flex;align-items:center;justify-content:center;color:white;font-size:64px;font-weight:800;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+            {{ coach.user.first_name|first|upper }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="margin-top:-60px;position:relative;z-index:10;">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div style="background:white;border-radius:16px;padding:32px;box-shadow:var(--shadow);margin-bottom:24px;">
+        <h4 style="font-weight:800;margin-bottom:20px;">About Me</h4>
+        <p style="color:var(--gray);line-height:1.8;white-space:pre-wrap;">{{ coach.bio|default:"No bio provided." }}</p>
+        
+        {% if coach.description %}
+          <h5 style="font-weight:700;margin:32px 0 16px;">What to Expect</h5>
+          <p style="color:var(--gray);line-height:1.8;white-space:pre-wrap;">{{ coach.description }}</p>
+        {% endif %}
+
+        {% if coach.top_rank %}
+          <h5 style="font-weight:700;margin:32px 0 16px;">Top Achievements</h5>
+          <div style="display:inline-block;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);color:var(--gold);padding:8px 16px;border-radius:8px;font-weight:600;">
+            🏆 {{ coach.top_rank }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    
+    <div class="col-lg-4">
+      <div style="background:white;border-radius:16px;padding:32px;box-shadow:var(--shadow);position:sticky;top:100px;">
+        <div style="text-align:center;margin-bottom:24px;">
+          <div style="font-size:36px;font-weight:900;color:var(--green);">${{ coach.price_per_month }}<span style="font-size:16px;color:var(--gray);font-weight:400;">/month</span></div>
+          <p style="color:var(--gray);font-size:14px;margin-top:8px;">Cancel anytime. Full access to coach problem sets.</p>
+        </div>
+
+        {% if user.is_authenticated %}
+          {% if user.role == 'STUDENT' %}
+            {% if not coach.is_available %}
+              <div class="alert-codara error text-center">Coach is currently fully booked.</div>
+            {% elif request_status == 'PENDING' %}
+              <div class="btn-codara w-100" style="background:var(--gray);justify-content:center;cursor:not-allowed;">Request Pending...</div>
+            {% elif request_status == 'ACCEPTED' %}
+              <div class="btn-codara w-100" style="background:var(--green);justify-content:center;cursor:not-allowed;"><i class="fa-solid fa-check"></i> Already Enrolled</div>
+            {% else %}
+              <form action="{% url 'request_coach' coach.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn-codara w-100" style="justify-content:center;padding:14px;">Request Coaching</button>
+              </form>
+            {% endif %}
+          {% else %}
+            <div class="alert-codara info text-center">Login as a student to request coaching.</div>
+          {% endif %}
+        {% else %}
+          <a href="{% url 'login' %}?next={{ request.path }}" class="btn-codara w-100" style="justify-content:center;padding:14px;">Log in to Request</a>
+        {% endif %}
+
+        <hr style="margin:24px 0;opacity:0.1;">
+
+        <h6 style="font-weight:700;margin-bottom:16px;">Profiles</h6>
+        <div class="d-flex flex-column gap-3">
+          {% if coach.codeforces_link %}
+            <a href="{{ coach.codeforces_link }}" target="_blank" style="color:var(--navy-dark);font-weight:600;display:flex;align-items:center;gap:12px;">
+              <img src="https://cdn.iconscout.com/icon/free/png-256/codeforces-3628695-3029920.png" alt="CF" style="width:24px;"> Codeforces Profile
+            </a>
+          {% endif %}
+          {% if coach.github_link %}
+            <a href="{{ coach.github_link }}" target="_blank" style="color:var(--navy-dark);font-weight:600;display:flex;align-items:center;gap:12px;">
+              <i class="fa-brands fa-github" style="font-size:24px;"></i> GitHub Profile
+            </a>
+          {% endif %}
+          {% if coach.linkedin_link %}
+            <a href="{{ coach.linkedin_link }}" target="_blank" style="color:var(--blue);font-weight:600;display:flex;align-items:center;gap:12px;">
+              <i class="fa-brands fa-linkedin" style="font-size:24px;"></i> LinkedIn Profile
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

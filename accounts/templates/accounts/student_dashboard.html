@@ -1,0 +1,77 @@
+{% extends "accounts/base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">Student Dashboard</h1>
+<p class="subtitle">Welcome, {{ request.user.first_name }} 👋</p>
+
+<h2 class="section-title">Available Coaches</h2>
+
+<div class="grid">
+  {% for item in coach_data %}
+    <div class="card">
+      {% if item.coach.profile_photo %}
+        <img src="{{ item.coach.profile_photo.url }}"
+            alt="Coach photo"
+            style="width:90px; height:90px; object-fit:cover; border-radius:50%; margin-bottom:12px;">
+      {% else %}
+        <div style="width:90px; height:90px; border-radius:50%; background:#e5e7eb; display:flex; align-items:center; justify-content:center; margin-bottom:12px;">
+          No Photo
+        </div>
+      {% endif %}
+      <h3>{{ item.coach.user.first_name }} {{ item.coach.user.last_name }}</h3>
+
+      <p><strong>Email:</strong> {{ item.coach.user.email }}</p>
+      <p><strong>Experience:</strong> {{ item.coach.years_of_experience }} years</p>
+      <p><strong>Top Rank:</strong> {{ item.coach.top_rank }}</p>
+      <p><strong>Price:</strong> {{ item.coach.price_per_month }} / month</p>
+      <p><strong>Description:</strong> {{ item.coach.description }}</p>
+
+      <div class="actions">
+        {% if item.status == "PENDING" %}
+          <button disabled>Request Sent</button>
+
+          <form method="post" action="{% url 'cancel_request' item.coach.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-danger">Cancel Request</button>
+          </form>
+
+        {% elif item.status == "ACCEPTED" %}
+          <button disabled>You are enrolled</button>
+
+        {% elif item.status == "REJECTED" %}
+          <a class="btn" href="{% url 'request_coach' item.coach.id %}">Request Again</a>
+
+        {% else %}
+          <a class="btn" href="{% url 'request_coach' item.coach.id %}">Request this Coach</a>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <p class="empty-message">No coaches available.</p>
+  {% endfor %}
+</div>
+
+<h2 class="section-title">My Assigned Problemsets</h2>
+
+{% for problemset in problemsets %}
+  <div class="card">
+    <h3>{{ problemset.title }}</h3>
+
+    <p>
+      <strong>Coach:</strong>
+      {{ problemset.coach.user.first_name }} {{ problemset.coach.user.last_name }}
+    </p>
+
+    <p>{{ problemset.description }}</p>
+
+    <p><strong>Problems:</strong></p>
+    <div class="problem-box">{{ problemset.problems_links }}</div>
+
+    <p><strong>Created:</strong> {{ problemset.created_at }}</p>
+  </div>
+{% empty %}
+  <p class="empty-message">No problemsets assigned yet.</p>
+{% endfor %}
+
+{% endblock %}

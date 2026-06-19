@@ -1,0 +1,51 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}Placement Test — CODARA{% endblock %}
+{% block page_title %}Level Assessment{% endblock %}
+
+{% block dashboard_content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div style="background:white;border-radius:16px;padding:32px;box-shadow:var(--shadow);">
+      <div style="text-align:center;margin-bottom:32px;">
+        <div style="font-size:48px;color:var(--blue);margin-bottom:16px;">🎯</div>
+        <h3 style="font-weight:800;">Algorithm & Data Structures Assessment</h3>
+        <p style="color:var(--gray);">Answer the following questions to determine your starting level. This will help us recommend the right problem sets and coaches for you.</p>
+        <div class="alert alert-info mt-3" style="text-align:left;font-size:14px;">
+          <i class="fa-solid fa-circle-info"></i> <strong>Instructions:</strong> There are {{ total }} multiple-choice questions. Take your time. Once submitted, your level will be assigned automatically.
+        </div>
+      </div>
+
+      <form method="post">
+        {% csrf_token %}
+        {% for q in questions %}
+          <div class="mb-5 p-4" style="background:var(--light);border-radius:12px;border-left:4px solid var(--blue);">
+            <h5 style="font-weight:700;margin-bottom:16px;font-size:16px;">
+              <span style="color:var(--blue);">Q{{ forloop.counter }}.</span> {{ q.question }}
+            </h5>
+            <div class="d-flex flex-column gap-2">
+              <label class="form-check-label" style="background:white;padding:12px;border-radius:8px;border:1px solid var(--gray-light);cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--gray-light)'">
+                <input type="radio" name="q_{{ q.id }}" value="A" required class="me-2"> A) {{ q.option_a }}
+              </label>
+              <label class="form-check-label" style="background:white;padding:12px;border-radius:8px;border:1px solid var(--gray-light);cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--gray-light)'">
+                <input type="radio" name="q_{{ q.id }}" value="B" required class="me-2"> B) {{ q.option_b }}
+              </label>
+              <label class="form-check-label" style="background:white;padding:12px;border-radius:8px;border:1px solid var(--gray-light);cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--gray-light)'">
+                <input type="radio" name="q_{{ q.id }}" value="C" required class="me-2"> C) {{ q.option_c }}
+              </label>
+              <label class="form-check-label" style="background:white;padding:12px;border-radius:8px;border:1px solid var(--gray-light);cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--gray-light)'">
+                <input type="radio" name="q_{{ q.id }}" value="D" required class="me-2"> D) {{ q.option_d }}
+              </label>
+            </div>
+          </div>
+        {% endfor %}
+
+        <div class="text-center mt-5">
+          <button type="submit" class="btn-codara" style="padding:16px 40px;font-size:18px;">
+            Submit Assessment <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

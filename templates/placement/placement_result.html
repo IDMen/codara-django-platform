@@ -1,0 +1,38 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}Assessment Result — CODARA{% endblock %}
+{% block page_title %}Assessment Result{% endblock %}
+
+{% block dashboard_content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-lg-6">
+    <div style="background:white;border-radius:16px;padding:40px;box-shadow:var(--shadow);text-align:center;">
+      
+      <div style="font-size:64px;margin-bottom:16px;">
+        {% if student.level == 'BEGINNER' %}🌱
+        {% elif student.level == 'LEVEL1' %}⚡
+        {% elif student.level == 'LEVEL2' %}🔥
+        {% elif student.level == 'LEVEL3' %}💎
+        {% else %}🏆{% endif %}
+      </div>
+      
+      <h2 style="font-weight:900;color:var(--navy-dark);margin-bottom:8px;">Assessment Complete!</h2>
+      <p style="color:var(--gray);font-size:16px;margin-bottom:32px;">You scored <strong>{{ result.score }}</strong> out of {{ result.total }} ({{ result.percentage }}%)</p>
+
+      <div style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:white;border-radius:16px;padding:32px;margin-bottom:32px;">
+        <p style="font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;font-weight:700;">Your Assigned Level</p>
+        <h1 style="font-weight:900;color:var(--gold);margin:0;font-size:42px;">{{ student.get_level_display }}</h1>
+      </div>
+
+      <p style="color:var(--gray);font-size:14px;margin-bottom:32px;line-height:1.6;">
+        Based on your results, we've calibrated your dashboard. You can now start tackling problem sets suitable for your level and connect with coaches to accelerate your progress.
+      </p>
+
+      <div class="d-flex justify-content-center gap-3">
+        <a href="{% url 'student_dashboard' %}" class="btn-codara" style="padding:12px 24px;">Go to Dashboard</a>
+        <a href="{% url 'problemset_list' %}" class="btn-outline-codara" style="padding:12px 24px;">Browse Problems</a>
+      </div>
+      
+    </div>
+  </div>
+</div>
+{% endblock %}

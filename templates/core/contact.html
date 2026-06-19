@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Contact CODARA{% endblock %}
+
+{% block content %}
+<section style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));padding:80px 0;">
+  <div class="container text-center">
+    <div class="hero-badge"><i class="fa-solid fa-envelope"></i> Get in Touch</div>
+    <h1 class="hero-title">Contact <span class="highlight">Us</span></h1>
+    <p class="hero-subtitle" style="max-width:560px;margin:0 auto;">Have a question, partnership proposal, or feedback? We'd love to hear from you.</p>
+  </div>
+</section>
+
+<section class="section-padding" style="background:var(--light);">
+  <div class="container">
+    <div class="row g-5 justify-content-center">
+      <!-- CONTACT FORM -->
+      <div class="col-lg-7">
+        <div style="background:white;border-radius:24px;padding:44px;box-shadow:var(--shadow-lg);border-top:4px solid var(--gold);">
+          <h3 style="font-weight:800;margin-bottom:8px;color:var(--navy-dark);">Send a Message</h3>
+          <p style="color:var(--gray);font-size:14px;margin-bottom:32px;">We'll get back to you within 24 hours.</p>
+          <form method="POST">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group-codara">
+                  <label class="form-label-codara">Full Name</label>
+                  <input type="text" name="name" class="form-control-codara" placeholder="Ahmed Benali" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group-codara">
+                  <label class="form-label-codara">Email</label>
+                  <input type="email" name="email" class="form-control-codara" placeholder="ahmed@example.com" required>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-group-codara">
+                  <label class="form-label-codara">Subject</label>
+                  <select name="subject" class="form-control-codara">
+                    <option value="general">General Inquiry</option>
+                    <option value="coaching">Coaching &amp; Partnership</option>
+                    <option value="technical">Technical Support</option>
+                    <option value="billing">Billing</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-group-codara">
+                  <label class="form-label-codara">Message</label>
+                  <textarea name="message" class="form-control-codara" rows="6" placeholder="Tell us how we can help..." required style="resize:vertical;"></textarea>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-gold" style="padding:14px 36px;font-size:15px;width:100%;justify-content:center;">
+                  <i class="fa-solid fa-paper-plane"></i> Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <!-- CONTACT INFO -->
+      <div class="col-lg-4">
+        <div style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));border-radius:24px;padding:36px;border:1px solid rgba(212,175,55,0.2);height:fit-content;">
+          <h4 style="color:white;font-weight:800;margin-bottom:28px;">Quick Info</h4>
+          <div style="display:flex;flex-direction:column;gap:24px;">
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="width:44px;height:44px;background:rgba(212,175,55,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <div style="color:var(--gold);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Email</div>
+                <div style="color:rgba(255,255,255,0.8);font-size:14px;">support@codara.io</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="width:44px;height:44px;background:rgba(212,175,55,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;"><i class="fa-brands fa-discord"></i></div>
+              <div>
+                <div style="color:var(--gold);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Discord</div>
+                <div style="color:rgba(255,255,255,0.8);font-size:14px;">discord.gg/codara</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="width:44px;height:44px;background:rgba(212,175,55,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <div style="color:var(--gold);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Response Time</div>
+                <div style="color:rgba(255,255,255,0.8);font-size:14px;">Within 24 hours</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(212,175,55,0.15);">
+            <div style="color:rgba(255,255,255,0.5);font-size:13px;margin-bottom:16px;">Follow us</div>
+            <div style="display:flex;gap:10px;">
+              <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
+              <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" class="social-link"><i class="fa-brands fa-discord"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Login — CODARA{% endblock %}
+{% block content %}
+<div style="min-height:90vh;background:linear-gradient(135deg,var(--navy-dark),var(--navy));display:flex;align-items:center;padding:40px 0;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-5 col-md-7">
+        <div style="text-align:center;margin-bottom:32px;">
+          <div style="font-size:32px;font-weight:900;color:white;letter-spacing:-1px;"><span style="color:#2563EB;">C</span>ODARA</div>
+          <p style="color:rgba(255,255,255,0.5);margin-top:8px;">Welcome back, Champion! 🏆</p>
+        </div>
+        <div class="form-card">
+          <h3 style="font-size:24px;font-weight:800;margin-bottom:8px;">Sign In</h3>
+          <p style="color:var(--gray);font-size:14px;margin-bottom:28px;">Enter your credentials to continue</p>
+          <form method="post">
+            {% csrf_token %}
+            {% if form.errors %}
+              <div class="alert-codara error"><i class="fa-solid fa-circle-xmark"></i> Invalid email or password.</div>
+            {% endif %}
+            <div class="form-group-codara">
+              <label class="form-label-codara">Email Address</label>
+              <input type="email" name="username" class="form-control-codara" placeholder="you@example.com" required autofocus>
+            </div>
+            <div class="form-group-codara">
+              <label class="form-label-codara">Password</label>
+              <input type="password" name="password" class="form-control-codara" placeholder="••••••••" required>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" name="remember"> Remember me
+              </label>
+              <a href="#" style="font-size:13px;color:var(--blue);">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn-codara w-100" style="padding:14px;font-size:16px;justify-content:center;">
+              Sign In <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+          <div style="text-align:center;margin-top:24px;padding-top:24px;border-top:1px solid var(--gray-light);">
+            <p style="font-size:14px;color:var(--gray);">Don't have an account?
+              <a href="{% url 'register_select' %}" style="color:var(--blue);font-weight:700;">Create one free</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

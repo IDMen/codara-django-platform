@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CODARA — Solve. Improve. Achieve.{% endblock %}</title>
+  <meta name="description" content="{% block meta_desc %}CODARA — The #1 platform for Competitive Programming, Coaching, and ICPC/ACPC preparation.{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/codara-icon.svg' %}">
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="{% static 'css_purdue/all.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css_purdue/fontawesome.min.css' %}">
+  <!-- Owl Carousel -->
+  <link rel="stylesheet" href="{% static 'owlcarousel/css/owl.carousel.css' %}">
+  <link rel="stylesheet" href="{% static 'owlcarousel/css/owl.theme.css' %}">
+  <!-- Animate -->
+  <link rel="stylesheet" href="{% static 'css_purdue/animate.css' %}">
+  <!-- CODARA Design System -->
+  <link rel="stylesheet" href="{% static 'css/codara.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div style="text-align:center;">
+    <div class="loader-ring"></div>
+    <div style="color:var(--gold);font-size:12px;margin-top:16px;font-weight:600;letter-spacing:3px;">CODARA</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="codara-navbar navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'landing' %}">
+      <img src="{% static 'images/codara-logo.svg' %}" alt="CODARA" height="44"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+      <span style="display:none;font-size:24px;font-weight:900;color:white;letter-spacing:-1px;">
+        <span style="color:var(--gold);">C</span>ODARA
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'landing' %}active{% endif %}" href="{% url 'landing' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'coaches_list' %}active{% endif %}" href="{% url 'coaches_list' %}">Coaches</a></li>
+        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a></li>
+      </ul>
+      <div class="d-flex gap-2 align-items-center">
+        {% if user.is_authenticated %}
+          {% if user.role == 'COACH' %}
+            <a href="{% url 'coach_dashboard' %}" class="btn-codara" style="padding:9px 22px;font-size:13px;">
+              <i class="fa-solid fa-gauge"></i> Dashboard
+            </a>
+          {% else %}
+            <a href="{% url 'student_dashboard' %}" class="btn-codara" style="padding:9px 22px;font-size:13px;">
+              <i class="fa-solid fa-gauge"></i> Dashboard
+            </a>
+          {% endif %}
+          <a href="{% url 'logout' %}" class="btn-outline-codara" style="padding:9px 22px;font-size:13px;">Logout</a>
+        {% else %}
+          <a href="{% url 'login' %}" class="btn-outline-codara" style="padding:9px 22px;font-size:13px;">Login</a>
+          <a href="{% url 'register_select' %}" class="btn-gold" style="padding:9px 22px;font-size:13px;">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- FLOATING TOAST NOTIFICATIONS -->
+{% if messages %}
+<div style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px;" id="toast-container">
+  {% for msg in messages %}
+    <div class="codara-toast {% if msg.tags == 'error' %}toast-error{% elif msg.tags == 'success' %}toast-success{% else %}toast-info{% endif %}" 
+         style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.2);min-width:280px;max-width:400px;font-size:14px;font-weight:600;animation:slideInRight 0.3s ease;">
+      {% if msg.tags == 'success' %}<i class="fa-solid fa-circle-check"></i>
+      {% elif msg.tags == 'error' %}<i class="fa-solid fa-circle-xmark"></i>
+      {% else %}<i class="fa-solid fa-circle-info"></i>{% endif %}
+      <span style="flex:1;">{{ msg }}</span>
+      <button onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;padding:0;opacity:0.6;font-size:16px;">✕</button>
+    </div>
+  {% endfor %}
+</div>
+<style>
+  .toast-success { background:#0f172a; color:#10b981; border:1px solid rgba(16,185,129,0.3); }
+  .toast-error { background:#0f172a; color:#ef4444; border:1px solid rgba(239,68,68,0.3); }
+  .toast-info { background:#0f172a; color:#60a5fa; border:1px solid rgba(96,165,250,0.3); }
+  @keyframes slideInRight { from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:translateX(0); } }
+</style>
+<script>
+  setTimeout(() => { document.querySelectorAll('.codara-toast').forEach(t => t.style.opacity='0'); setTimeout(() => document.getElementById('toast-container')?.remove(), 500); }, 4000);
+</script>
+{% endif %}
+
+<!-- MAIN CONTENT -->
+{% block content %}{% endblock %}
+
+<!-- FOOTER -->
+<footer class="codara-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand mb-4">
+          <img src="{% static 'images/codara-logo.svg' %}" alt="CODARA" height="46"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div style="display:none;font-size:26px;font-weight:900;color:white;"><span style="color:var(--gold);">C</span>ODARA</div>
+        </div>
+        <p style="font-size:14px;color:rgba(255,255,255,0.55);line-height:1.8;">The ultimate platform for Competitive Programming preparation. Train smarter, compete harder, achieve more.</p>
+        <div class="social-links mt-4">
+          <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-discord"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <h6 class="footer-title">Platform</h6>
+        <ul class="footer-links">
+          <li><a href="{% url 'problemset_list' %}">Problems</a></li>
+          <li><a href="{% url 'contest_list' %}">Contests</a></li>
+          <li><a href="{% url 'coaches_list' %}">Coaches</a></li>
+          <li><a href="{% url 'rewards_store' %}">Rewards</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <h6 class="footer-title">Company</h6>
+        <ul class="footer-links">
+          <li><a href="{% url 'about' %}">About Us</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <h6 class="footer-title">Prepare For</h6>
+        <ul class="footer-links">
+          <li><a href="#">ICPC / ACPC Regional</a></li>
+          <li><a href="#">Codeforces Div. 1 & 2</a></li>
+          <li><a href="#">Tech Interview Prep</a></li>
+          <li><a href="#">LeetCode Challenges</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 CODARA. All rights reserved.</p>
+      <p style="color:var(--gold);font-weight:600;">Solve. Improve. <strong>Achieve.</strong></p>
+    </div>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js_purdue/jquery-3.3.1.min.js' %}"></script>
+<script src="{% static 'owlcarousel/js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'js_purdue/wow.min.js' %}"></script>
+<script>
+  window.addEventListener('load', () => {
+    setTimeout(() => { document.getElementById('preloader').classList.add('hidden'); }, 600);
+  });
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => observer.observe(el));
+  if (typeof WOW !== 'undefined') new WOW().init();
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block title %}Problem Sets — CODARA{% endblock %}
+
+{% block content %}
+<div class="section-padding" style="background:var(--light);min-height:90vh;">
+  <div class="container">
+    <div class="section-title">
+      <h4>Training Ground</h4>
+      <h2>Curated Problem Sets</h2>
+      <p>Browse problem sets created by expert coaches. Only students of a coach can access their full content.</p>
+    </div>
+
+    <!-- Filters -->
+    <div style="background:white;padding:20px;border-radius:16px;box-shadow:var(--shadow);margin-bottom:32px;">
+      <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label-codara">Difficulty</label>
+          <select name="difficulty" class="form-control-codara">
+            <option value="">All Difficulties</option>
+            <option value="EASY" {% if difficulty == 'EASY' %}selected{% endif %}>Easy</option>
+            <option value="MEDIUM" {% if difficulty == 'MEDIUM' %}selected{% endif %}>Medium</option>
+            <option value="HARD" {% if difficulty == 'HARD' %}selected{% endif %}>Hard</option>
+            <option value="EXPERT" {% if difficulty == 'EXPERT' %}selected{% endif %}>Expert</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label-codara">Search Tags</label>
+          <input type="text" name="tag" class="form-control-codara" placeholder="e.g. DP, Graphs" value="{{ tag }}">
+        </div>
+        <div class="col-md-4">
+          <button type="submit" class="btn-codara w-100" style="justify-content:center;">Filter</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Contest Problem Sets -->
+    <h3 style="font-weight:800;color:var(--navy-dark);margin-bottom:24px;"><i class="fa-solid fa-trophy" style="color:var(--gold);"></i> Contest Problem Sets</h3>
+    <div class="row g-4 mb-5">
+      {% for ps in contest_ps %}
+        <div class="col-md-6">
+          <div style="background:white;border-radius:16px;padding:24px;box-shadow:var(--shadow);border:1px solid var(--gray-light);height:100%;display:flex;flex-direction:column;position:relative;{% if user.role == 'STUDENT' and ps.coach.id not in authorized_coach_ids %}opacity:0.8;{% endif %}">
+            
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h4 style="font-weight:800;margin:0;">
+                {% if user.role == 'STUDENT' and ps.coach.id not in authorized_coach_ids %}
+                  <i class="fa-solid fa-lock" style="color:var(--danger);font-size:16px;"></i> 
+                {% endif %}
+                {{ ps.title }}
+              </h4>
+              <span class="tag tag-{{ ps.difficulty|lower }}">{{ ps.difficulty }}</span>
+            </div>
+            
+            <p style="color:var(--gray);font-size:14px;flex:1;">{{ ps.description|truncatewords:20|default:"No description provided." }}</p>
+            
+            <div style="margin-bottom:16px;display:flex;gap:6px;flex-wrap:wrap;">
+              {% for t in ps.get_tags_list %}
+                <span class="tag tag-algo">{{ t }}</span>
+              {% endfor %}
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center" style="padding-top:16px;border-top:1px solid var(--gray-light);">
+              <div style="font-size:13px;color:var(--gray);">
+                By <span style="font-weight:700;color:var(--navy-dark);">{{ ps.coach.user.get_full_name }}</span> • {{ ps.problems_count }} problems
+              </div>
+              
+              {% if user.is_superuser or user.role == 'COACH' or ps.coach.id in authorized_coach_ids %}
+                <a href="{% url 'contest_problemset_detail' ps.id %}" class="btn-outline-codara" style="padding:6px 16px;font-size:12px;border-color:var(--gold);color:var(--gold);">Open Tasks</a>
+              {% else %}
+                <button class="btn-outline-codara" style="padding:6px 16px;font-size:12px;opacity:0.6;cursor:not-allowed;" disabled>Locked</button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12 text-center py-4">
+          <p style="color:var(--gray);">No contest problem sets available.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Daily Task Problem Sets -->
+    <h3 style="font-weight:800;color:var(--navy-dark);margin-bottom:24px;"><i class="fa-solid fa-fire" style="color:#ef4444;"></i> Daily Tasks</h3>
+    <div class="row g-4">
+      {% for ps in daily_ps %}
+        <div class="col-md-6">
+          <div style="background:white;border-radius:16px;padding:24px;box-shadow:var(--shadow);border:1px solid var(--gray-light);height:100%;display:flex;flex-direction:column;position:relative;{% if user.role == 'STUDENT' and ps.coach.id not in authorized_coach_ids %}opacity:0.8;{% endif %}">
+            
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h4 style="font-weight:800;margin:0;">
+                {% if user.role == 'STUDENT' and ps.coach.id not in authorized_coach_ids %}
+                  <i class="fa-solid fa-lock" style="color:var(--danger);font-size:16px;"></i> 
+                {% endif %}
+                {{ ps.title }}
+              </h4>
+              <span style="background:rgba(212,175,55,0.15);color:var(--gold);font-weight:700;font-size:12px;padding:4px 10px;border-radius:50px;">+{{ ps.reward_points }} PTS</span>
+            </div>
+            
+            <p style="color:var(--gray);font-size:14px;flex:1;">{{ ps.description|truncatewords:20|default:"No description provided." }}</p>
+            
+            <div style="margin-bottom:16px;display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="tag tag-{{ ps.difficulty|lower }}">{{ ps.difficulty }}</span>
+              {% for t in ps.get_tags_list %}
+                <span class="tag tag-algo">{{ t }}</span>
+              {% endfor %}
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center" style="padding-top:16px;border-top:1px solid var(--gray-light);">
+              <div style="font-size:13px;color:var(--gray);">
+                By <span style="font-weight:700;color:var(--navy-dark);">{{ ps.coach.user.get_full_name }}</span> • {{ ps.problems_count }} problems
+              </div>
+              
+              {% if user.is_superuser or user.role == 'COACH' or ps.coach.id in authorized_coach_ids %}
+                <a href="{% url 'daily_task_detail' ps.id %}" class="btn-outline-codara" style="padding:6px 16px;font-size:12px;border-color:#ef4444;color:#ef4444;">Open Task</a>
+              {% else %}
+                <button class="btn-outline-codara" style="padding:6px 16px;font-size:12px;opacity:0.6;cursor:not-allowed;" disabled>Locked</button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12 text-center py-4">
+          <p style="color:var(--gray);">No daily tasks available.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

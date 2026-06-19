@@ -1,0 +1,41 @@
+{% extends "accounts/base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">My Profile</h1>
+<p class="subtitle">Update your personal information and profile photo.</p>
+
+<div class="card">
+
+  {% if profile.profile_photo %}
+    <img src="{{ profile.profile_photo.url }}" 
+         alt="Profile photo"
+         style="width:140px; height:140px; object-fit:cover; border-radius:50%; margin-bottom:20px;">
+  {% else %}
+    <div style="width:140px; height:140px; border-radius:50%; background:#e5e7eb; display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+      No Photo
+    </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <h2>Account Info</h2>
+    {{ user_form.as_p }}
+
+    {% if coach_form %}
+      <h2>Coach Info</h2>
+      {{ coach_form.as_p }}
+    {% endif %}
+
+    {% if student_form %}
+      <h2>Student Info</h2>
+      {{ student_form.as_p }}
+    {% endif %}
+
+    <button type="submit">Save Changes</button>
+  </form>
+
+</div>
+
+{% endblock %}

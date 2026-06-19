@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Contests — CODARA{% endblock %}
+
+{% block content %}
+<div style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));padding:60px 0;color:white;text-align:center;">
+  <div class="container">
+    <h1 style="font-weight:900;font-size:42px;margin-bottom:16px;">Live & Upcoming Contests</h1>
+    <p style="font-size:18px;color:rgba(255,255,255,0.7);max-width:600px;margin:0 auto;">Compete with others, climb the leaderboard, and earn exclusive badges.</p>
+  </div>
+</div>
+
+<div class="section-padding" style="background:var(--light);min-height:70vh;">
+  <div class="container">
+    
+    {% if live %}
+      <h4 style="font-weight:800;margin-bottom:24px;display:flex;align-items:center;gap:12px;">
+        <span style="display:inline-block;width:12px;height:12px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green);animation:pulse 2s infinite;"></span> Live Now
+      </h4>
+      <div class="row g-4 mb-5">
+        {% for contest in live %}
+          <div class="col-md-6 col-lg-4">
+            <div class="contest-card" style="border:2px solid var(--green);">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h5 style="font-weight:800;margin:0;">{{ contest.title }}</h5>
+                <span class="contest-status-live px-2 py-1" style="background:rgba(16,185,129,0.1);border-radius:6px;font-size:12px;">LIVE</span>
+              </div>
+              <p style="font-size:13px;color:var(--gray);margin-bottom:16px;">By {{ contest.coach.user.get_full_name }}</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div style="font-size:13px;color:var(--navy-dark);font-weight:600;"><i class="fa-solid fa-clock"></i> Ends {{ contest.end_time|time:"H:i" }}</div>
+                <a href="{% url 'contest_detail' contest.id %}" class="btn-codara" style="padding:6px 16px;font-size:13px;">Enter Arena</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if upcoming %}
+      <h4 style="font-weight:800;margin-bottom:24px;">Upcoming Contests</h4>
+      <div class="row g-4 mb-5">
+        {% for contest in upcoming %}
+          <div class="col-md-6 col-lg-4">
+            <div class="contest-card">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h5 style="font-weight:800;margin:0;">{{ contest.title }}</h5>
+                <span class="contest-status-upcoming px-2 py-1" style="background:rgba(212,175,55,0.1);border-radius:6px;font-size:12px;">UPCOMING</span>
+              </div>
+              <p style="font-size:13px;color:var(--gray);margin-bottom:16px;">By {{ contest.coach.user.get_full_name }}</p>
+              <div class="d-flex align-items-center gap-2 mb-3" style="font-size:13px;color:var(--navy-dark);font-weight:600;background:var(--light);padding:8px 12px;border-radius:8px;">
+                <i class="fa-regular fa-calendar"></i> {{ contest.start_time|date:"M d, Y" }} at {{ contest.start_time|time:"H:i" }}
+              </div>
+              <a href="{% url 'contest_detail' contest.id %}" class="btn-outline-codara w-100" style="padding:8px;font-size:13px;text-align:center;display:block;">View Details</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if ended %}
+      <h4 style="font-weight:800;margin-bottom:24px;opacity:0.8;">Past Contests</h4>
+      <div class="row g-4">
+        {% for contest in ended %}
+          <div class="col-md-6 col-lg-4">
+            <div class="contest-card" style="opacity:0.7;">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h5 style="font-weight:800;margin:0;">{{ contest.title }}</h5>
+                <span class="contest-status-ended px-2 py-1" style="background:rgba(107,114,128,0.1);border-radius:6px;font-size:12px;">ENDED</span>
+              </div>
+              <p style="font-size:13px;color:var(--gray);margin-bottom:16px;">By {{ contest.coach.user.get_full_name }}</p>
+              <a href="{% url 'contest_detail' contest.id %}" class="btn btn-light w-100" style="font-size:13px;font-weight:600;">View Leaderboard</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    
+    {% if not live and not upcoming and not ended %}
+      <div class="text-center py-5">
+        <h4 style="color:var(--gray);">No contests available at the moment.</h4>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+<style>
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}My Profile — CODARA{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+{% block breadcrumb %}Manage your account settings{% endblock %}
+
+{% block dashboard_content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div style="background:white;border-radius:16px;padding:32px;box-shadow:var(--shadow);">
+      <h4 style="font-weight:800;margin-bottom:24px;">Profile Settings</h4>
+      
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <h6 style="color:var(--gray);text-transform:uppercase;font-size:12px;letter-spacing:1px;margin-bottom:16px;border-bottom:1px solid var(--gray-light);padding-bottom:8px;">Basic Information</h6>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label-codara">First Name</label>
+            {{ user_form.first_name }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label-codara">Last Name</label>
+            {{ user_form.last_name }}
+          </div>
+          <div class="col-md-12">
+            <label class="form-label-codara">Email Address</label>
+            {{ user_form.email }}
+          </div>
+        </div>
+
+        {% if user.role == 'COACH' %}
+          <h6 style="color:var(--gray);text-transform:uppercase;font-size:12px;letter-spacing:1px;margin-bottom:16px;border-bottom:1px solid var(--gray-light);padding-bottom:8px;">Coach Details</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-12 mb-3">
+              <label class="form-label-codara">Profile Photo</label>
+              {{ coach_form.profile_photo }}
+              {% if profile.profile_photo %}
+                <div class="mt-2"><img src="{{ profile.profile_photo.url }}" alt="Profile" style="width:80px;height:80px;border-radius:50%;object-fit:cover;"></div>
+              {% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-codara">Phone Number</label>
+              {{ coach_form.phone_number }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-codara">University</label>
+              {{ coach_form.university }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-codara">Years of Experience</label>
+              {{ coach_form.years_of_experience }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-codara">Price Per Month ($)</label>
+              {{ coach_form.price_per_month }}
+            </div>
+            <div class="col-md-12">
+              <label class="form-label-codara">Top Rank / Achievement</label>
+              {{ coach_form.top_rank }}
+            </div>
+            <div class="col-md-12">
+              <label class="form-label-codara">Expertise (e.g., DP, Graphs)</label>
+              {{ coach_form.expertise }}
+            </div>
+            <div class="col-md-12">
+              <label class="form-label-codara">LinkedIn Profile</label>
+              {{ coach_form.linkedin_link }}
+            </div>
+            <div class="col-md-12">
+              <label class="form-label-codara">Codeforces Profile</label>
+              {{ coach_form.codeforces_link }}
+            </div>
+            <div class="col-md-12">
+              <label class="form-label-codara">GitHub Profile</label>
+              {{ coach_form.github_link }}
+            </div>
+            <div class="col-md-12">
+              <label class="form-label-codara">About Me</label>
+              {{ coach_form.bio }}
+            </div>
+            <div class="col-md-12">
+              <label class="form-label-codara">Detailed Description</label>
+              {{ coach_form.description }}
+            </div>
+            <div class="col-md-12">
+              <div class="form-check">
+                {{ coach_form.is_available }}
+                <label class="form-check-label font-weight-bold" for="{{ coach_form.is_available.id_for_label }}">Available for new students</label>
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <h6 style="color:var(--gray);text-transform:uppercase;font-size:12px;letter-spacing:1px;margin-bottom:16px;border-bottom:1px solid var(--gray-light);padding-bottom:8px;">Student Details</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-12 mb-3">
+              <label class="form-label-codara">Profile Photo</label>
+              {{ student_form.profile_photo }}
+              {% if profile.profile_photo %}
+                <div class="mt-2"><img src="{{ profile.profile_photo.url }}" alt="Profile" style="width:80px;height:80px;border-radius:50%;object-fit:cover;"></div>
+              {% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-codara">Phone Number</label>
+              {{ student_form.phone_number }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-codara">University</label>
+              {{ student_form.university }}
+            </div>
+            <div class="col-md-12">
+              <label class="form-label-codara">Bio</label>
+              {{ student_form.bio }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-codara">GitHub Username</label>
+              {{ student_form.github_username }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-codara">LinkedIn URL</label>
+              {{ student_form.linkedin_url }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-codara">Codeforces Username</label>
+              {{ student_form.codeforces_username }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-codara">LeetCode Username</label>
+              {{ student_form.leetcode_username }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-codara">AtCoder Username</label>
+              {{ student_form.atcoder_username }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-codara">CodeChef Username</label>
+              {{ student_form.codechef_username }}
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="mt-4 text-end">
+          <button type="submit" class="btn-codara" style="padding:12px 32px;"><i class="fa-solid fa-save"></i> Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

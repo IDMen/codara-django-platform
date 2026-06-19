@@ -1,0 +1,39 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>CP Coaching Platform</title>
+  <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="navbar-brand">CP CoachHub</a>
+
+    <div class="navbar-actions">
+      {% if request.user.is_authenticated %}
+  <span>{{ request.user.first_name }} {{ request.user.last_name }}</span>
+
+  <a href="{% url 'profile' %}">Profile</a>
+
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn-secondary">Logout</button>
+  </form>
+{% else %}
+  <a href="{% url 'login' %}">Login</a>
+{% endif %}
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    <div class="container">
+      {% block content %}
+      {% endblock %}
+    </div>
+  </main>
+
+</body>
+</html>

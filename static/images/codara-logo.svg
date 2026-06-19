@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" width="220" height="52">
+  <!-- Circle C with code brackets -->
+  <circle cx="26" cy="26" r="22" fill="none" stroke="#D4AF37" stroke-width="3" stroke-dasharray="120 20"/>
+  <path d="M16 20 L11 26 L16 32" stroke="#D4AF37" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 20 L26 26 L21 32" stroke="#D4AF37" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lightning bolt through C -->
+  <path d="M28 14 L22 26 L28 26 L22 38" stroke="#D4AF37" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Star spark -->
+  <path d="M38 8 L39.5 12 L43.5 8 L39.5 12 L41 16 L38 12 L34.5 16 L36 12 L32 8 L36 12 Z" fill="#D4AF37"/>
+  <!-- CODARA text -->
+  <text x="58" y="32" font-family="Poppins, Arial, sans-serif" font-weight="900" font-size="22" fill="white" letter-spacing="-0.5">Codara</text>
+  <!-- Tagline -->
+  <text x="59" y="44" font-family="Poppins, Arial, sans-serif" font-weight="400" font-size="8" fill="rgba(255,255,255,0.55)" letter-spacing="1.5">SOLVE. <tspan fill="#D4AF37" font-weight="600">IMPROVE.</tspan> ACHIEVE.</text>
+</svg>

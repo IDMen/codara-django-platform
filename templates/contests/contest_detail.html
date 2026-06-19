@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block title %}{{ contest.title }} — CODARA{% endblock %}
+
+{% block content %}
+<div class="section-padding" style="background:var(--light);min-height:90vh;">
+  <div class="container">
+    <a href="{% url 'contest_list' %}" style="color:var(--gray);font-size:13px;text-decoration:none;margin-bottom:16px;display:inline-block;"><i class="fa-solid fa-arrow-left"></i> Back to Contests</a>
+    
+    <div class="row g-4">
+      <!-- Main Content -->
+      <div class="col-lg-8">
+        <div style="background:white;border-radius:16px;padding:32px;box-shadow:var(--shadow);margin-bottom:24px;">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h1 style="font-weight:900;margin:0;">{{ contest.title }}</h1>
+            <span class="contest-status-{{ status|lower }} px-3 py-1" style="background:{% if status == 'LIVE' %}rgba(16,185,129,0.1){% elif status == 'UPCOMING' %}rgba(212,175,55,0.1){% else %}rgba(107,114,128,0.1){% endif %};border-radius:8px;font-size:14px;border:1px solid {% if status == 'LIVE' %}var(--green){% elif status == 'UPCOMING' %}var(--gold){% else %}var(--gray){% endif %};">{{ status }}</span>
+          </div>
+          
+          <p style="color:var(--gray);font-size:14px;margin-bottom:24px;">Hosted by <strong style="color:var(--navy-dark);">{{ contest.coach.user.get_full_name }}</strong></p>
+          
+          {% if contest.description %}
+            <p style="line-height:1.8;color:var(--navy-dark);margin-bottom:32px;white-space:pre-wrap;">{{ contest.description }}</p>
+          {% endif %}
+          
+          <!-- Timer Area -->
+          <div style="background:var(--navy-dark);border-radius:16px;padding:32px;text-align:center;color:white;margin-bottom:32px;">
+            {% if status == 'UPCOMING' %}
+              <div style="color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;margin-bottom:12px;">Starts In</div>
+              <div id="countdown" class="contest-timer" style="color:white;font-size:48px;">00:00:00:00</div>
+            {% elif status == 'LIVE' %}
+              <div style="color:var(--green);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;margin-bottom:12px;"><span style="display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:6px;"></span>Ends In</div>
+              <div id="countdown" class="contest-timer" style="color:white;font-size:48px;">00:00:00</div>
+            {% else %}
+              <div style="color:var(--gray);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;margin-bottom:12px;">Contest Ended</div>
+              <div style="color:rgba(255,255,255,0.5);font-size:32px;font-weight:800;">Final Results Below</div>
+            </div>
+          {% endif %}
+
+          {% if status == 'LIVE' and already_joined and contest.problemset %}
+            <div style="margin-top:32px;">
+              <h5 style="font-weight:800;margin-bottom:16px;">Problems</h5>
+              <div class="d-flex flex-column gap-2">
+                {% for link in contest.problemset.get_problems_list %}
+                  <a href="{{ link }}" target="_blank" class="btn btn-outline-primary" style="text-align:left;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-radius:10px;">
+                    <span style="font-weight:600;">Problem {{ forloop.counter }}</span>
+                    <i class="fa-solid fa-external-link-alt"></i>
+                  </a>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4">
+        <!-- Join Card -->
+        <div style="background:white;border-radius:16px;padding:24px;box-shadow:var(--shadow);margin-bottom:24px;text-align:center;">
+          <h5 style="font-weight:800;margin-bottom:16px;">Participation</h5>
+          
+          {% if status == 'UPCOMING' or status == 'LIVE' %}
+            {% if user.is_authenticated and user.role == 'STUDENT' %}
+              {% if already_joined %}
+                <div class="alert-codara success mb-0"><i class="fa-solid fa-check"></i> You are registered!</div>
+              {% else %}
+                <form action="{% url 'join_contest' contest.id %}" method="post">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-codara w-100" style="justify-content:center;padding:12px;">Join Contest</button>
+                </form>
+              {% endif %}
+            {% elif user.is_authenticated and user.role == 'COACH' %}
+              <div class="alert-codara info mb-0">Coaches cannot participate in contests.</div>
+            {% else %}
+              <a href="{% url 'login' %}?next={{ request.path }}" class="btn-codara w-100" style="justify-content:center;padding:12px;">Login to Join</a>
+            {% endif %}
+          {% else %}
+            <div class="alert-codara" style="background:var(--gray-light);color:var(--gray);margin:0;">Contest is closed.</div>
+          {% endif %}
+        </div>
+
+        <!-- Leaderboard -->
+        <div style="background:white;border-radius:16px;padding:24px;box-shadow:var(--shadow);">
+          <h5 style="font-weight:800;margin-bottom:16px;"><i class="fa-solid fa-ranking-star" style="color:var(--gold);"></i> Leaderboard</h5>
+          {% if participations %}
+            <div class="d-flex flex-column gap-2">
+              {% for p in participations %}
+                <div class="leaderboard-row rank-{{ forloop.counter }}" style="padding:10px;margin:0;">
+                  <div class="rank-num" style="font-size:16px;width:24px;">{{ forloop.counter }}</div>
+                  <div style="flex:1;font-weight:600;font-size:13px;">{{ p.student.user.get_full_name }}</div>
+                  <div style="font-weight:800;color:var(--blue);font-size:13px;">{{ p.score }} pts</div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p style="color:var(--gray);font-size:13px;text-align:center;margin:0;">No participants yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if status != 'ENDED' %}
+<script>
+  const targetTime = {% if status == 'UPCOMING' %}{{ start_timestamp }}{% else %}{{ end_timestamp }}{% endif %};
+  const timerEl = document.getElementById('countdown');
+  
+  function updateTimer() {
+    const now = new Date().getTime();
+    const distance = targetTime - now;
+    
+    if (distance < 0) {
+      location.reload();
+      return;
+    }
+    
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    
+    const format = (n) => n.toString().padStart(2, '0');
+    
+    if (days > 0) {
+      timerEl.innerHTML = `${format(days)}<span style="font-size:24px;opacity:0.5;margin:0 4px;">d</span>${format(hours)}<span style="font-size:24px;opacity:0.5;margin:0 4px;">h</span>${format(minutes)}<span style="font-size:24px;opacity:0.5;margin:0 4px;">m</span>`;
+    } else {
+      timerEl.innerHTML = `${format(hours)}:${format(minutes)}:${format(seconds)}`;
+    }
+  }
+  
+  setInterval(updateTimer, 1000);
+  updateTimer();
+</script>
+{% endif %}
+{% endblock %}

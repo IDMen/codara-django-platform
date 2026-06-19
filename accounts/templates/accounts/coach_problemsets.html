@@ -1,0 +1,36 @@
+{% extends "accounts/base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">My Problemsets</h1>
+<p class="subtitle">Create and manage assignments for your students.</p>
+
+<div class="actions">
+  <a class="btn" href="{% url 'create_problemset' %}">Create New Problemset</a>
+  <a class="btn btn-secondary" href="{% url 'coach_dashboard' %}">Back to Dashboard</a>
+</div>
+
+<h2 class="section-title">Problemsets</h2>
+
+{% for problemset in problemsets %}
+  <div class="card">
+    <h3>{{ problemset.title }}</h3>
+    <p>{{ problemset.description }}</p>
+
+    <p><strong>Problems:</strong></p>
+    <div class="problem-box">{{ problemset.problems_links }}</div>
+
+    <div class="actions">
+      <a class="btn" href="{% url 'update_problemset' problemset.id %}">Edit</a>
+
+      <form method="post" action="{% url 'delete_problemset' problemset.id %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-danger">Delete</button>
+      </form>
+    </div>
+  </div>
+{% empty %}
+  <p class="empty-message">No problemsets yet.</p>
+{% endfor %}
+
+{% endblock %}

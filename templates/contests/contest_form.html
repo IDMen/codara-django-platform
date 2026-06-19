@@ -1,0 +1,61 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}{{ title }} — CODARA{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block breadcrumb %}<a href="{% url 'coach_contests' %}" style="color:var(--gray);text-decoration:none;">My Contests</a> / {{ title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div style="background:white;border-radius:16px;padding:32px;box-shadow:var(--shadow);">
+      <h4 style="font-weight:800;margin-bottom:24px;">{{ title }}</h4>
+      <form method="post">
+        {% csrf_token %}
+        {% if form.errors %}
+          <div class="alert-codara error">Please correct the errors below.</div>
+        {% endif %}
+        
+        <div class="row g-3">
+          <div class="col-md-12">
+            <label class="form-label-codara">Title</label>
+            {{ form.title }}
+            {{ form.title.errors }}
+          </div>
+          <div class="col-md-12">
+            <label class="form-label-codara">Description / Rules</label>
+            {{ form.description }}
+            {{ form.description.errors }}
+          </div>
+          <div class="col-md-12">
+            <label class="form-label-codara">Associated Problem Set</label>
+            {{ form.problemset }}
+            <small style="color:var(--gray);font-size:11px;">Select a problem set to use as the contest tasks.</small>
+            {{ form.problemset.errors }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label-codara">Start Time</label>
+            {{ form.start_time }}
+            {{ form.start_time.errors }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label-codara">End Time</label>
+            {{ form.end_time }}
+            {{ form.end_time.errors }}
+          </div>
+          <div class="col-12 mt-3">
+            <div class="form-check">
+              {{ form.is_public }}
+              <label class="form-check-label" style="font-weight:600;font-size:14px;">Make Public (visible to all students)</label>
+            </div>
+            {{ form.is_public.errors }}
+          </div>
+        </div>
+        
+        <div class="mt-4 text-end">
+          <a href="{% url 'coach_contests' %}" class="btn btn-link" style="color:var(--gray);text-decoration:none;font-size:14px;font-weight:600;margin-right:16px;">Cancel</a>
+          <button type="submit" class="btn-codara" style="padding:12px 32px;"><i class="fa-solid fa-save"></i> Save Contest</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

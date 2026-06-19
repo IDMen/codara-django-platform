@@ -1,0 +1,79 @@
+{% extends "accounts/base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">Coach Dashboard</h1>
+<p class="subtitle">Welcome, {{ request.user.first_name }} 👋</p>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <h3>Registered Students</h3>
+    <p>{{ students_count }}</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Monthly Revenue</h3>
+    <p>{{ monthly_revenue }}</p>
+  </div>
+</div>
+
+<div class="actions">
+  <a class="btn" href="{% url 'coach_problemsets' %}">Manage Problemsets</a>
+</div>
+
+<h2 class="section-title">Your Profile</h2>
+
+<div class="card">
+  <p><strong>Email:</strong> {{ request.user.email }}</p>
+  <p><strong>Phone:</strong> {{ coach_profile.phone_number }}</p>
+  <p><strong>Experience:</strong> {{ coach_profile.years_of_experience }} years</p>
+  <p><strong>Top Rank:</strong> {{ coach_profile.top_rank }}</p>
+  <p><strong>Price per month:</strong> {{ coach_profile.price_per_month }}</p>
+  <p><strong>LinkedIn:</strong> <a href="{{ coach_profile.linkedin_link }}">Open</a></p>
+  <p><strong>Codeforces:</strong> <a href="{{ coach_profile.codeforces_link }}">Open</a></p>
+  <p><strong>Description:</strong> {{ coach_profile.description }}</p>
+</div>
+
+<h2 class="section-title">Pending Requests</h2>
+
+{% if pending_requests %}
+  <div class="grid">
+    {% for req in pending_requests %}
+      <div class="card">
+        <h3>{{ req.student.user.first_name }} {{ req.student.user.last_name }}</h3>
+        <p><span class="badge badge-warning">Pending</span></p>
+        <p><strong>Level:</strong> {{ req.student.level }}</p>
+        <p><strong>Email:</strong> {{ req.student.user.email }}</p>
+
+        <div class="actions">
+          <a class="btn btn-success" href="{% url 'accept_request' req.id %}">Accept</a>
+          <a class="btn btn-danger" href="{% url 'reject_request' req.id %}">Reject</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty-message">No pending requests.</p>
+{% endif %}
+
+<h2 class="section-title">My Students</h2>
+
+{% if accepted_requests %}
+  <div class="grid">
+    {% for req in accepted_requests %}
+      <div class="card">
+        <h3>{{ req.student.user.first_name }} {{ req.student.user.last_name }}</h3>
+        <p><span class="badge badge-success">Accepted</span></p>
+        <p><strong>Email:</strong> {{ req.student.user.email }}</p>
+        <p><strong>Phone:</strong> {{ req.student.phone_number }}</p>
+        <p><strong>Level:</strong> {{ req.student.level }}</p>
+        <p><strong>Platforms:</strong> {{ req.student.platforms }}</p>
+        <p><strong>Profile:</strong> <a href="{{ req.student.profile_link }}">Open</a></p>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty-message">No students yet.</p>
+{% endif %}
+
+{% endblock %}

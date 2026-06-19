@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Pricing — CODARA{% endblock %}
+
+{% block content %}
+<section style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));padding:80px 0;overflow:hidden;position:relative;">
+  <div style="position:absolute;top:-30%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(212,175,55,0.07) 0%,transparent 70%);border-radius:50%;"></div>
+  <div class="container text-center position-relative" style="z-index:2;">
+    <div class="hero-badge"><i class="fa-solid fa-tag"></i> Pricing Plans</div>
+    <h1 class="hero-title">Transparent <span class="highlight">Pricing</span></h1>
+    <p class="hero-subtitle" style="max-width:580px;margin:0 auto;">Choose the right coach for your level and budget. No hidden fees — just results.</p>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="section-padding" style="background:var(--light);">
+  <div class="container">
+    <div class="section-title">
+      <h4>Choose Your Plan</h4>
+      <h2>Start Free, Upgrade When Ready</h2>
+      <p>Every plan includes access to the platform, public contests, and community resources.</p>
+    </div>
+
+    <!-- FREE + PREMIUM PLANS -->
+    <div class="row g-4 justify-content-center mb-5">
+      <!-- FREE -->
+      <div class="col-lg-4 col-md-6 fade-up">
+        <div style="background:white;border-radius:24px;padding:36px;box-shadow:var(--shadow);border:2px solid var(--gray-light);height:100%;">
+          <div style="font-size:13px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;">Free</div>
+          <div style="font-size:52px;font-weight:900;color:var(--navy-dark);line-height:1;">$0<span style="font-size:18px;font-weight:400;color:var(--gray);">/month</span></div>
+          <p style="color:var(--gray);font-size:14px;margin:16px 0 28px;">Perfect for getting started with competitive programming.</p>
+          <ul style="list-style:none;padding:0;margin-bottom:32px;">
+            {% for feat in "Access public contests;Browse problem sets;Join community;Platform access;Placement test" %}
+            {% with item=feat %}
+            <li style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;">
+              <i class="fa-solid fa-check" style="color:var(--green);"></i> {{ item }}
+            </li>
+            {% endwith %}
+            {% endfor %}
+            <li style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:var(--gray);">
+              <i class="fa-solid fa-xmark" style="color:var(--gray);"></i> Personal coaching
+            </li>
+            <li style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:var(--gray);">
+              <i class="fa-solid fa-xmark" style="color:var(--gray);"></i> Private problem sets
+            </li>
+          </ul>
+          <a href="{% url 'register_select' %}" class="btn-outline-codara" style="width:100%;justify-content:center;padding:14px;font-size:15px;border:2px solid var(--navy-dark);color:var(--navy-dark);">
+            Get Started Free
+          </a>
+        </div>
+      </div>
+
+      <!-- COACHED PLAN -->
+      <div class="col-lg-4 col-md-6 fade-up">
+        <div style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));border-radius:24px;padding:36px;box-shadow:var(--shadow-lg);border:2px solid var(--gold);height:100%;position:relative;">
+          <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy-dark);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;padding:4px 18px;border-radius:50px;">Most Popular</div>
+          <div style="font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;">Coached</div>
+          <div style="font-size:52px;font-weight:900;color:white;line-height:1;">$49<span style="font-size:18px;font-weight:400;color:rgba(255,255,255,0.5);">/month</span></div>
+          <p style="color:rgba(255,255,255,0.6);font-size:14px;margin:16px 0 28px;">Get a dedicated coach + full access to all platform features.</p>
+          <ul style="list-style:none;padding:0;margin-bottom:32px;">
+            {% for feat in "Everything in Free;Personal coach assigned;Private problem sets;Weekly 1-on-1 sessions;Progress tracking;Priority support;Rewards & badges" %}
+            <li style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:rgba(255,255,255,0.85);">
+              <i class="fa-solid fa-check" style="color:var(--gold);"></i> {{ feat }}
+            </li>
+            {% endfor %}
+          </ul>
+          <a href="{% url 'coaches_list' %}" class="btn-gold" style="width:100%;justify-content:center;padding:14px;font-size:15px;">
+            <i class="fa-solid fa-rocket"></i> Find a Coach
+          </a>
+        </div>
+      </div>
+
+      <!-- TEAM PLAN -->
+      <div class="col-lg-4 col-md-6 fade-up">
+        <div style="background:white;border-radius:24px;padding:36px;box-shadow:var(--shadow);border:2px solid var(--gray-light);height:100%;">
+          <div style="font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;">Team / University</div>
+          <div style="font-size:52px;font-weight:900;color:var(--navy-dark);line-height:1;">Custom<span style="font-size:18px;font-weight:400;color:var(--gray);"></span></div>
+          <p style="color:var(--gray);font-size:14px;margin:16px 0 28px;">For universities and ICPC teams with special needs.</p>
+          <ul style="list-style:none;padding:0;margin-bottom:32px;">
+            {% for feat in "Everything in Coached;Multi-student management;University branding;Team contests;Bulk enrollment;Analytics dashboard;Dedicated support" %}
+            <li style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;">
+              <i class="fa-solid fa-check" style="color:var(--blue);"></i> {{ feat }}
+            </li>
+            {% endfor %}
+          </ul>
+          <a href="{% url 'contact' %}" class="btn-codara" style="width:100%;justify-content:center;padding:14px;font-size:15px;">
+            Contact Sales
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- COACH PRICING -->
+    {% if coaches %}
+    <div class="section-title mt-5">
+      <h4>Coach Rates</h4>
+      <h2>Find a Coach That Fits Your Budget</h2>
+      <p>All coaches set their own monthly rates. Browse and find your perfect match.</p>
+    </div>
+    <div class="row g-4">
+      {% for coach in coaches %}
+      <div class="col-lg-4 col-md-6 fade-up">
+        <div class="coach-card">
+          <div class="coach-img">
+            {% if coach.profile_photo %}
+              <img src="{{ coach.profile_photo.url }}" alt="{{ coach.user.get_full_name }}">
+            {% else %}
+              <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;border:3px solid rgba(212,175,55,0.4);display:flex;align-items:center;justify-content:center;color:var(--navy-dark);font-size:28px;font-weight:900;">
+                {{ coach.user.first_name|first|upper }}
+              </div>
+            {% endif %}
+          </div>
+          <div class="coach-body">
+            <div class="coach-name">{{ coach.user.get_full_name }}</div>
+            <div class="coach-specialty">{{ coach.expertise|default:"Competitive Programming" }}</div>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="coach-price">${{ coach.price_per_month }}<span style="font-size:13px;font-weight:400;color:var(--gray);">/mo</span></div>
+              <a href="{% url 'coach_detail' coach.id %}" class="btn-codara" style="padding:8px 18px;font-size:13px;">View</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-padding" style="background:white;">
+  <div class="container">
+    <div class="section-title">
+      <h4>FAQ</h4>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="accordion" id="faqAccordion">
+          {% for q, a in "Can I switch coaches?,Yes. You can request a new coach at any time from your dashboard.|How are coaches verified?,All coaches pass a rigorous vetting process — we check their competitive programming history and teaching ability.|Is there a free trial?,Yes! Create a free account and access all public resources with no time limit.|What's included in the placement test?,20 MCQ questions covering algorithms, data structures, and problem-solving. Takes about 20 minutes." %}
+          {% with parts=q|add:"|"|add:a %}
+          {% endwith %}
+          {% endfor %}
+          <div class="accordion-item border-0 mb-3" style="border-radius:12px;overflow:hidden;box-shadow:var(--shadow);">
+            <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" style="font-weight:700;font-size:15px;background:white;color:var(--navy-dark);">Can I switch coaches?</button></h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body" style="color:var(--gray);font-size:14px;">Yes! You can browse all coaches and send a new coaching request at any time from your dashboard. Your progress and history are always preserved.</div>
+            </div>
+          </div>
+          <div class="accordion-item border-0 mb-3" style="border-radius:12px;overflow:hidden;box-shadow:var(--shadow);">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" style="font-weight:700;font-size:15px;background:white;color:var(--navy-dark);">How are coaches verified?</button></h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body" style="color:var(--gray);font-size:14px;">All coaches go through a rigorous vetting process. We verify their competitive programming achievements, Codeforces profiles, and assess their ability to explain concepts clearly.</div>
+            </div>
+          </div>
+          <div class="accordion-item border-0 mb-3" style="border-radius:12px;overflow:hidden;box-shadow:var(--shadow);">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" style="font-weight:700;font-size:15px;background:white;color:var(--navy-dark);">Is there a free trial?</button></h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body" style="color:var(--gray);font-size:14px;">Absolutely! Create a free account and get immediate access to public contests, problem sets, and the placement test — no credit card required, no time limit.</div>
+            </div>
+          </div>
+          <div class="accordion-item border-0" style="border-radius:12px;overflow:hidden;box-shadow:var(--shadow);">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" style="font-weight:700;font-size:15px;background:white;color:var(--navy-dark);">What is the placement test?</button></h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body" style="color:var(--gray);font-size:14px;">The placement test is a 20-question MCQ covering algorithms, data structures, and problem-solving skills. It takes about 20 minutes and automatically assigns you a level from Beginner to Advanced.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Join CODARA{% endblock %}
+{% block content %}
+<div style="min-height:90vh;background:linear-gradient(135deg,var(--navy-dark),var(--navy));display:flex;align-items:center;padding:60px 0;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div style="font-size:36px;font-weight:900;color:white;"><span style="color:#2563EB;">C</span>ODARA</div>
+      <p style="color:rgba(255,255,255,0.6);margin-top:8px;font-size:18px;">Choose your path to mastery</p>
+    </div>
+    <div class="row justify-content-center g-4">
+      <div class="col-lg-4 col-md-6">
+        <a href="{% url 'register_student' %}" style="text-decoration:none;">
+          <div style="background:white;border-radius:24px;padding:40px;text-align:center;transition:all 0.3s;border:3px solid transparent;" onmouseover="this.style.borderColor='var(--blue)';this.style.transform='translateY(-8px)'" onmouseout="this.style.borderColor='transparent';this.style.transform='translateY(0)'">
+            <div style="font-size:64px;margin-bottom:20px;">🎓</div>
+            <h3 style="font-size:24px;font-weight:800;margin-bottom:12px;">I'm a Student</h3>
+            <p style="color:var(--gray);font-size:14px;margin-bottom:24px;">Get coached, solve problems, join contests and track your progress towards becoming an ICPC champion.</p>
+            <div class="btn-codara" style="padding:12px 28px;width:100%;justify-content:center;">
+              Join as Student <i class="fa-solid fa-arrow-right"></i>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <span class="tag tag-algo">Problem Solving</span>
+              <span class="tag tag-easy">Coaching</span>
+              <span class="tag tag-algo">Contests</span>
+              <span class="tag tag-algo">Rewards</span>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <a href="{% url 'register_coach' %}" style="text-decoration:none;">
+          <div style="background:white;border-radius:24px;padding:40px;text-align:center;transition:all 0.3s;border:3px solid transparent;" onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-8px)'" onmouseout="this.style.borderColor='transparent';this.style.transform='translateY(0)'">
+            <div style="font-size:64px;margin-bottom:20px;">🏆</div>
+            <h3 style="font-size:24px;font-weight:800;margin-bottom:12px;">I'm a Coach</h3>
+            <p style="color:var(--gray);font-size:14px;margin-bottom:24px;">Share your expertise, create problem sets and contests, mentor students and build your coaching reputation.</p>
+            <div class="btn-gold" style="padding:12px 28px;width:100%;display:block;text-align:center;border-radius:50px;font-weight:700;color:var(--navy-dark);">
+              Join as Coach <i class="fa-solid fa-arrow-right"></i>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <span class="tag tag-algo">Create Courses</span>
+              <span class="tag tag-easy">Manage Students</span>
+              <span class="tag tag-algo">Earn Revenue</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <p style="color:rgba(255,255,255,0.5);font-size:14px;">Already have an account? <a href="{% url 'login' %}" style="color:var(--gold);font-weight:700;">Sign in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

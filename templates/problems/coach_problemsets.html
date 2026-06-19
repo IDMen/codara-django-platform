@@ -1,0 +1,70 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}My Problem Sets — CODARA{% endblock %}
+{% block page_title %}My Problem Sets{% endblock %}
+{% block breadcrumb %}Manage your contest sets and daily tasks.{% endblock %}
+
+{% block dashboard_content %}
+<!-- CONTEST PROBLEM SETS -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 style="font-weight:800;margin:0;"><i class="fa-solid fa-trophy" style="color:var(--gold);"></i> Contest Problem Sets</h4>
+  <a href="{% url 'create_contest_problemset' %}" class="btn-codara"><i class="fa-solid fa-plus"></i> Create Contest Set</a>
+</div>
+
+<div class="row g-4 mb-5">
+  {% for ps in contest_ps %}
+    <div class="col-md-6">
+      <div style="background:white;border-radius:16px;padding:24px;box-shadow:var(--shadow);border:1px solid var(--gray-light);height:100%;display:flex;flex-direction:column;">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h5 style="font-weight:800;margin:0;">{{ ps.title }}</h5>
+          <span class="tag tag-{{ ps.difficulty|lower }}">{{ ps.difficulty }}</span>
+        </div>
+        <p style="color:var(--gray);font-size:14px;flex:1;">{{ ps.description|truncatewords:20|default:"No description provided." }}</p>
+        <div class="d-flex justify-content-between align-items-center" style="padding-top:16px;border-top:1px solid var(--gray-light);margin-top:16px;">
+          <div style="font-size:13px;color:var(--gray);">{{ ps.problems_count }} problems</div>
+          <div style="display:flex;gap:8px;">
+            <a href="{% url 'update_contest_problemset' ps.id %}" class="btn-outline-codara" style="padding:6px 14px;font-size:12px;border-color:var(--blue);color:var(--blue);"><i class="fa-solid fa-pen"></i> Edit</a>
+            <a href="{% url 'delete_contest_problemset' ps.id %}" class="btn-outline-codara" style="padding:6px 14px;font-size:12px;border-color:var(--danger);color:var(--danger);"><i class="fa-solid fa-trash"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12 text-center py-5" style="background:white;border-radius:16px;border:1px dashed var(--gray-light);">
+      <i class="fa-solid fa-folder-open" style="font-size:36px;color:var(--gray-light);margin-bottom:12px;display:block;"></i>
+      <p style="color:var(--gray);">You haven't created any contest problem sets yet.</p>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- DAILY TASKS -->
+<div class="d-flex justify-content-between align-items-center mb-4 mt-5">
+  <h4 style="font-weight:800;margin:0;"><i class="fa-solid fa-fire" style="color:#ef4444;"></i> Daily Tasks</h4>
+  <a href="{% url 'create_daily_task' %}" class="btn-outline-codara" style="border-color:#ef4444;color:#ef4444;"><i class="fa-solid fa-plus"></i> Create Daily Task</a>
+</div>
+
+<div class="row g-4">
+  {% for ps in daily_ps %}
+    <div class="col-md-6">
+      <div style="background:white;border-radius:16px;padding:24px;box-shadow:var(--shadow);border:1px solid var(--gray-light);height:100%;display:flex;flex-direction:column;">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h5 style="font-weight:800;margin:0;">{{ ps.title }}</h5>
+          <span style="background:rgba(212,175,55,0.15);color:var(--gold);font-weight:700;font-size:12px;padding:4px 10px;border-radius:50px;">+{{ ps.reward_points }} PTS</span>
+        </div>
+        <p style="color:var(--gray);font-size:14px;flex:1;">{{ ps.description|truncatewords:20|default:"No description provided." }}</p>
+        <div class="d-flex justify-content-between align-items-center" style="padding-top:16px;border-top:1px solid var(--gray-light);margin-top:16px;">
+          <div style="font-size:13px;color:var(--gray);">{{ ps.problems_count }} problems</div>
+          <div style="display:flex;gap:8px;">
+            <a href="{% url 'update_daily_task' ps.id %}" class="btn-outline-codara" style="padding:6px 14px;font-size:12px;border-color:var(--blue);color:var(--blue);"><i class="fa-solid fa-pen"></i> Edit</a>
+            <a href="{% url 'delete_daily_task' ps.id %}" class="btn-outline-codara" style="padding:6px 14px;font-size:12px;border-color:var(--danger);color:var(--danger);"><i class="fa-solid fa-trash"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12 text-center py-5" style="background:white;border-radius:16px;border:1px dashed var(--gray-light);">
+      <i class="fa-solid fa-calendar-check" style="font-size:36px;color:var(--gray-light);margin-bottom:12px;display:block;"></i>
+      <p style="color:var(--gray);">You haven't created any daily tasks yet.</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
